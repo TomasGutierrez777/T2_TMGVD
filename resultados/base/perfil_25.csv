@@ -1,0 +1,12 @@
+ip,tipo,proto,puerto,paquetes
+*,protocolo,1,,20280108
+*,protocolo,4,,12
+*,protocolo,6,,72367050
+*,protocolo,17,,8982113
+*,protocolo,41,,223
+*,protocolo,47,,2047426
+*,protocolo,50,,3440
+*,protocolo,51,,23887
+*,protocolo,250,,1
+*,protocolo,251,,1
+*,protocolo,252,,1

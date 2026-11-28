@@ -1,9 +1,5 @@
 # Tarea 2. Cambio del tráfico con un sketch de Cauchy
 
-Martín Fuentealba y Tomás Gutiérrez. Tópicos en Grandes Volúmenes de Datos, 2026.
-
-Repositorio del grupo [T2_TMGVD](https://github.com/TomasGutierrez777/T2_TMGVD).
-
 ## Trazas MAWI
 
 El cambio de tráfico se mide con la cantidad de paquetes IPv4 que recibe cada IP de destino. Las tres capturas se tomaron en el punto F a las 14:00 de enero de 2018.
@@ -24,3 +20,14 @@ Desde la raíz del repositorio, con la captura comprimida en la carpeta superior
 g++ -std=c++17 -O3 codigo/pcap2bin.cpp -o /tmp/pcap2bin
 gzip -dc ../201801261400.pcap.gz | /tmp/pcap2bin > /tmp/201801261400.bin
 ```
+
+## Conteo exacto por destino
+
+La referencia cuenta los paquetes por IP en una tabla hash. Con dos intervalos consecutivos calcula la suma de las diferencias absolutas por destino. El modo `entre` compara dos capturas y el modo `perfil` cuenta protocolos y puertos de los destinos con mayores cambios. Las mediciones de referencia se encuentran en `resultados/base/`.
+
+```bash
+g++ -std=c++17 -O3 codigo/exacto.cpp -o /tmp/exacto
+/tmp/exacto intervalos /tmp/201801261400.bin 60 /tmp/exacto_26_60.csv -
+```
+
+El argumento final `-` conserva únicamente los resultados numéricos. Si se indica un directorio, se guardan allí las tablas de cada intervalo cerrado y el total diario para comparar dos días.
