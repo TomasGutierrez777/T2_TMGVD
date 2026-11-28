@@ -31,3 +31,15 @@ g++ -std=c++17 -O3 codigo/exacto.cpp -o /tmp/exacto
 ```
 
 El argumento final `-` conserva únicamente los resultados numéricos. Si se indica un directorio, se guardan allí las tablas de cada intervalo cerrado y el total diario para comparar dos días.
+
+## Sketch de Cauchy y caché
+
+La semilla fija los pesos de cada destino en cada fila. La caché agrupa paquetes de la misma IP antes de actualizar el vector. La distancia estimada entre intervalos es la mediana de las diferencias absolutas entre sus filas.
+
+```bash
+g++ -std=c++17 -O3 -march=native -ffp-contract=off codigo/cauchy.cpp -lm -o /tmp/cauchy
+/tmp/cauchy validar /tmp/validacion.csv
+/tmp/cauchy /tmp/201801261400.bin 60 512 42 4096 0 /tmp/sketch.csv /tmp/medicion.csv
+```
+
+El ejemplo usa ventanas de 60 segundos, 512 filas, semilla 42 y 4.096 pares en la caché. El último cero indica que se procesa la captura completa. Los controles de pesos y de caché están en `resultados/validacion.csv` y en los archivos `val_cache_*` de `resultados/base/`.
