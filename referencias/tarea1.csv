@@ -1,0 +1,7 @@
+sketch,w,d,mediana_error_relativo
+CMS,256,5,0.1045
+CountSketch,256,5,0.0243
+CMS,1024,5,0.0194
+CountSketch,1024,5,0.0054
+CMS,4096,5,0.0039
+CountSketch,4096,5,0.0004

@@ -53,3 +53,13 @@ python3 codigo/analisis.py resultados
 ```
 
 El análisis compara los intervalos consecutivos del día 26 con cinco semillas y cuatro duraciones. También compara los días 25 y 26 y los días 26 y 30, identifica los destinos que más aportan al cambio y mide el efecto del tamaño de la caché.
+
+## Ejecutar todos los experimentos
+
+Con las tres capturas MAWI en la carpeta superior al repositorio, ejecutar desde la raíz del proyecto.
+
+```bash
+./reproducir.sh ..
+```
+
+El script compila los programas, convierte las capturas y deja las mediciones, la figura y las tablas del informe en `resultados/`. El archivo `referencias/tarea1.csv` contiene los valores de CMS y CountSketch usados para la comparación con la Tarea 1.
