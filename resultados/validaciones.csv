@@ -1,0 +1,13 @@
+prueba,valor
+peso1,-0.889927650116613
+peso2,-2.08857301589529
+peso3,-26.9269175141284
+n_pesos,1048576
+mediana_abs,1.0009360039066
+pesos_distintos,0
+cuenta_unica,10000
+estimacion_unica,10747.5987783553
+sin_cache,960999.582888167
+con_cache,960999.582889616
+diferencia_rel,1.50831196795207e-12
+control_mismo_minuto_mixto,14389554.63966

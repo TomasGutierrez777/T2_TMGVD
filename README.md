@@ -43,3 +43,13 @@ g++ -std=c++17 -O3 -march=native -ffp-contract=off codigo/cauchy.cpp -lm -o /tmp
 ```
 
 El ejemplo usa ventanas de 60 segundos, 512 filas, semilla 42 y 4.096 pares en la caché. El último cero indica que se procesa la captura completa. Los controles de pesos y de caché están en `resultados/validacion.csv` y en los archivos `val_cache_*` de `resultados/base/`.
+
+## Análisis de los experimentos
+
+Con Python 3, NumPy, pandas y Matplotlib, se pueden regenerar los resúmenes y la figura a partir de las salidas de los programas incluidas en `resultados/base/`.
+
+```bash
+python3 codigo/analisis.py resultados
+```
+
+El análisis compara los intervalos consecutivos del día 26 con cinco semillas y cuatro duraciones. También compara los días 25 y 26 y los días 26 y 30, identifica los destinos que más aportan al cambio y mide el efecto del tamaño de la caché.
